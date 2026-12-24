@@ -16,8 +16,10 @@ let
 
   dir = ../../../../../dotfiles/equibop;
 
-  settings = builtins.fromJSON
+  backup = builtins.fromJSON
     (builtins.readFile (dir + "/settings.json"));
+
+  settings = backup.settings or backup;
 
   themeName = 
     # TODO: catpucin && nord themes

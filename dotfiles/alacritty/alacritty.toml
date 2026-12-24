@@ -22,7 +22,7 @@ family = "Comic Mono"
 family = "Comic Mono"
 
 [general]
-import = ["everblush.toml"]
+import = ["themes/everblush.toml"]
 
 [mouse]
 hide_when_typing = true

@@ -24,16 +24,6 @@ with caribbean;
       efi.canTouchEfiVariables = true;
     };
   };
-  # prevents compiling CachyOS Kernel
-  nix.settings = {
-    extra-substituters = [
-      "https://cache.lantian.pub/lantian"
-    ];
-
-    extra-trusted-public-keys = [
-      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
-    ];
-  };
 
   # enable user & system suites
   users.trong = enabled;
@@ -52,9 +42,15 @@ with caribbean;
 
   # caribbean config
   caribbean = {
-    boot.plymouth = {
-      enable = false;
-      theme  = "flower";
+    boot = {
+      # use CachyOS kernel instead of NixOSs default
+      cachyos = true;
+
+      # animation at boot
+      plymouth = {
+        enable = false;
+        theme  = "flower";
+      };
     };
 
     utils = enabled;
@@ -73,7 +69,6 @@ with caribbean;
   };
 
   # window managers/desktop environments
-
   desktops = {
     sddm = {
       enable = true;

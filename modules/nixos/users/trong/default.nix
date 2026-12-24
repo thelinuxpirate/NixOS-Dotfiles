@@ -14,8 +14,8 @@ let
   cfg = config.users.trong;
 in {
   options.users.trong = {
-    enable = mkBoolOpt false "Enable my personal user account";
-    admin = mkBoolOpt true "Give admin privileges";
+    enable      = mkBoolOpt false "Enable my personal user account";
+    admin       = mkBoolOpt true "Give admin privileges";
     homeManager = mkBoolOpt true "Enable Home Manager";
   };
 
@@ -35,13 +35,13 @@ in {
 
     security.doas = {
       enable = true;
-      extraRules = [
+      extraRules = optional cfg.admin { 
         {
-	  # allows only trong user for nopass (security preference)
+          # allows only trong user for nopass (security preference)
           users = [ "trong" ];
           noPass = true;
         }
-      ];
+      };
     };
 
     home-manager = {
