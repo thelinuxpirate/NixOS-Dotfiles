@@ -1,0 +1,44 @@
+[cursor]
+thickness = 0.2
+unfocused_hollow = true
+
+[cursor.style]
+blinking = "Off"
+shape = "Block"
+
+[font]
+size = 13.0
+
+[font.bold]
+family = "Comic Mono"
+
+[font.bold_italic]
+family = "Comic Mono"
+
+[font.italic]
+family = "Comic Mono"
+
+[font.normal]
+family = "Comic Mono"
+
+[general]
+import = ["everblush.toml"]
+
+[mouse]
+hide_when_typing = true
+
+[scrolling]
+history = 10000
+multiplier = 3
+
+[selection]
+save_to_clipboard = true
+
+[window]
+decorations = "Full"
+dynamic_padding = true
+opacity = 1.0
+
+[window.padding]
+x = 10
+y = 10

@@ -1,29 +1,57 @@
-# NvChad
 {
-  inputs,
-  options,
   config,
-  pkgs,
   lib,
-  namespace,
+  pkgs,
+  caribbean,
   ...
 }:
+
 with lib;
-with lib.${namespace}; let
-  inherit (inputs) nvchad;
-  cfg = config.apps.programming.nvchad;
+with caribbean;
+
+let
+  cfg   = config.apps.programming.nvchad;
 in {
-  options.apps.programming.nvchad = with types; {
-    enable = mkBoolOpt false "Whether or not to enable NvChad";
+  options.apps.programming.nvchad = {
+    enable = mkBoolOpt false "Enable NvChad";
   };
 
   config = mkIf cfg.enable {
-    programs.nvchad.enable = true;
+    programs.nvchad = {
+      enable = true;
+      
+      hm-activation = true;
+      backup = true;
 
-    home.packages = [
-      pkgs.neovide
-      pkgs.stylua
-      pkgs.ripgrep
-    ];
+      # project environment integration
+      extraPlugins = ''
+        return {
+          {
+            "actionshrimp/direnv.nvim",
+            lazy = false,
+            priority = 1000,
+            opts = {
+              async = false,
+            },
+          },
+        }
+      '';
+
+      extraPackages = with pkgs; [
+        # utils
+        ripgrep
+	fd
+	tree-sitter
+	gnumake
+
+	# lua
+	lua-language-server
+	stylua
+
+	# nix
+	nil
+	nixfmt
+      ];
+    };
   };
 }

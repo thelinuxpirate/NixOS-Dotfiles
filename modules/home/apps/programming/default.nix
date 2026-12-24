@@ -1,43 +1,86 @@
-# Programming & development tools
 {
-  options,
   config,
-  pkgs,
   lib,
-  namespace,
+  pkgs,
+  caribbean,
   ...
 }:
+
 with lib;
-with lib.${namespace}; let
+with caribbean;
+
+let
   cfg = config.apps.programming;
-in {
-  options.apps.programming = with types; {
-    enable = mkBoolOpt false "Whether or not to enable the programming packages preset";
+
+  # dev environment manager
+  nixdev = pkgs.writeShellApplication {
+    name = "nixdev";
+
+    runtimeInputs = with pkgs; [
+      nix
+      jq
+      coreutils
+    ];
+
+    text = builtins.readFile ./nixdev.sh;
   };
 
-  config = mkIf cfg.enable {
-    home.packages = [
-      # TODO work in 'templates' dir & place each devshell
-      pkgs.ghc # Haskell
-      pkgs.cabal-install
-      pkgs.stack
-      pkgs.godot_4 # Godot/C#
-      pkgs.dotnet-sdk_8
-      pkgs.nim # Nim
-      pkgs.nimlsp
-      pkgs.asdf # Elixir 
-      pkgs.zig # Zig
-      pkgs.zls
-      pkgs.sbcl # Lisp/Scheme
-      pkgs.guile_3_0
-      pkgs.python311Packages.pip # Python
-      pkgs.go # Golang
-      pkgs.gcc # C/C++
-      pkgs.gnumake
-      pkgs.cmake
-      pkgs.lua # Lua
-      pkgs.nodejs # JS/TS
-      pkgs.bun
-    ]; 
+  # common R libraries
+  rLibraries = with pkgs.rPackages; [
+    # data analysis
+    ggplot2
+    dplyr
+    tidyr
+    readr
+    readxl
+
+    # documents
+    knitr
+    rmarkdown
+
+    # editor integration
+    languageserver
+    lintr
+    styler
+  ];
+in {
+  options.apps.programming = {
+    # project management
+    direnv = mkBoolOpt false "Enable automatic development environments";
+
+    # R development
+    rstudio = mkBoolOpt false "Enable R & RStudio";
+  };
+
+  config = {
+    programs.direnv = mkIf cfg.direnv {
+      enable = true;
+      enableZshIntegration = true;
+      nix-direnv.enable = true;
+    };
+
+    home.packages = with pkgs; [
+      # personal tool
+      nixdev
+
+      # direenv tools
+      uv
+      sqlite
+      duckdb
+      dbeaver-bin
+    ]
+
+    # R && RStudio
+    ++ optionals cfg.rstudio [
+      (rWrapper.override {
+        packages = rLibraries;
+      })
+
+      (rstudioWrapper.override {
+        packages = rLibraries;
+      })
+
+      pandoc
+    ];
   };
 }

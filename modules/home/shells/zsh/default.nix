@@ -1,61 +1,86 @@
-# Zsh shell for users
 {
-  inputs,
-  options,
   config,
-  pkgs,
   lib,
-  namespace,
+  caribbean,
+  osConfig,
   ...
 }:
+
 with lib;
-with lib.${namespace}; let
-  cfg = config.shells.zsh;
+with caribbean;
+
+let
+  cfg      = config.shells.zsh;
+  hostname = osConfig.networking.hostName;
+  flake    = "/etc/nixos#${hostname}";
 in {
-  options.shells.zsh = with types; {
-    enable = mkBoolOpt false "Whether or not to enable the zsh shell for your user";
+  options.shells.zsh = {
+    enable = mkBoolOpt false "Enable Zsh";
   };
 
   config = mkIf cfg.enable {
-    programs = {
-      zsh = {
-        enable = true;
-        syntaxHighlighting.enable = true;
-        initContent = "krabby random -i\n";
+    programs.zsh = {
+      enable = true;
 
-        plugins = [
-          {
-            name = "zsh-autosuggestions";
-            src = pkgs.fetchFromGitHub {
-              owner = "zsh-users";
-              repo = "zsh-autosuggestions";
-              rev = "v0.7.0";
-              hash = "sha256-KLUYpUu4DHRumQZ3w59m9aTW6TBKMCXl2UcKi4uMd7w="; 
-            };
-          }
-        ];
-        
-        oh-my-zsh = {
-          enable = true;
-          theme = "afowler";
-        };
+      dotDir = config.home.homeDirectory;
 
-        shellAliases = {
-          # Misc
-          d = "doas";
-          s = "sudo";
-          t = "tree -A -C";
-          ls = "ls --color=auto";
-          c = "clear";
+      enableCompletion = true;
+      autosuggestion.enable = true;
+      syntaxHighlighting.enable = true;
 
-          # Nix Maintenance
-          rebuild-nixos = "doas nixos-rebuild switch";
-          clean-nix = "nix-collect-garbage --delete-old";
-          deepclean-nix = "doas nix-collect-garbage -d && doas nix-store --optimise";
+      history = {
+        size = 10000;
+        save = 10000;
+        ignoreDups = true;
+        ignoreSpace = true;
+        share = true;
+      };
 
-          # Nix Deployments
-          launch-slippi-cmd = "nix run github:lytedev/ssbm-nix#slippi-netplay";
-        };
+      shellAliases = {
+        d = "doas";
+
+        # utils
+        ls  = "eza --icons=auto";
+        ll  = "eza -lah --icons=auto";
+        t   = "eza --tree --icons=auto";
+        cat = "bat --paging=never";
+
+        # NixOS
+        nixconf      = "cd /etc/nixos";
+        nixosrebuild = "nixos-rebuild switch --flake ${flake} --sudo";
+        nixosboot    = "nixos-rebuild boot --flake ${flake} --sudo";
+        nixostest    = "nixos-rebuild test --flake ${flake} --sudo";
+
+        nixcheck     = "nix flake check /etc/nixos --no-build"; # if error remove nobuild flag
+        nixlock      = "nix flake lock /etc/nixos";
+        nixupdate    = "nix flake update --flake /etc/nixos";
+
+	# nix maintenance
+	nixgens  = "doas nixos-rebuild list-generations";
+	nixgc    = "doas nix-collect-garbage";
+	nixclean = "doas nix-collect-garbage --delete-older-than 4d";
+	nixpurge = "doas nix-collect-garbage -d && doas /run/current-system/bin/switch-to-configuration boot";
+	nixopt   = "doas nix-store --optimise";
+
+        # diagnostics
+        nixsize = "nix path-info -Sh /run/current-system";
+        nixdiff = "nix store diff-closures /run/booted-system /run/current-system";
+
+# ChadWM
+chadconf = "cd ~/.config/chadwm";
+
+chadbuild = ''
+  nix build "$HOME/.config/chadwm#chadwm" -o "$XDG_RUNTIME_DIR/chadwm-dev"
+'';
+
+chadreset = ''
+  rm -f "$XDG_RUNTIME_DIR/chadwm-dev"
+'';
+
+chadupdate = "nix flake update chadwm --flake /etc/nixos";        gs = "git status";
+        ga = "git add";
+        gc = "git commit";
+        gp = "git push";
       };
     };
   };

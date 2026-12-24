@@ -1,28 +1,57 @@
-# TRONG maintainer of ThePirateBay & owner of TheTreeHouse
 {
-  options,
   config,
   lib,
   pkgs,
-  namespace,
+  caribbean,
+  hostname,
   ...
 }:
+
 with lib;
-with lib.${namespace}; let
+with caribbean;
+
+let
   cfg = config.users.trong;
 in {
-  options.users.trong = with types; {
-    create = mkBoolOpt false "Creates the TRONG user";
+  options.users.trong = {
+    enable = mkBoolOpt false "Enable my personal user account";
+    admin = mkBoolOpt true "Give admin privileges";
+    homeManager = mkBoolOpt true "Enable Home Manager";
   };
 
-  config = mkIf cfg.create {
-    snowfallorg.users.trong = {
-      create = true;
-      admin = true;
+  config = mkIf cfg.enable {
+    programs.zsh = enabled;
+
+    users.users.trong = {
+      isNormalUser = true;
+      description = "Trong Trello";
+
+      shell = pkgs.zsh;
+
+      extraGroups = [
+        "networkmanager"
+      ] ++ optional cfg.admin "wheel";
     };
 
-    services.udev.packages = with pkgs; [
-      platformio-core.udev
-    ];
+    security.doas = {
+      enable = true;
+      extraRules = [
+        {
+	  # allows only trong user for nopass (security preference)
+          users = [ "trong" ];
+          noPass = true;
+        }
+      ];
+    };
+
+    home-manager = {
+      users.trong = mkIf cfg.homeManager (
+        mkHome {
+          username = "trong";
+          inherit hostname;
+        }
+      );
+      backupFileExtension = "backup";
+    };
   };
 }

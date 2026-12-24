@@ -1,0 +1,19 @@
+[alias]
+	br = "branch"
+	ci = "commit"
+	co = "checkout"
+	lg = "log --oneline --graph --decorate"
+	st = "status"
+
+[color]
+	ui = "auto"
+
+[diff]
+	external = "/nix/store/lajzv6w1yivvmx1c9f0qb2d8fib1xdzb-difftastic-0.72.0/bin/difft "
+
+[init]
+	defaultBranch = "main"
+
+[user]
+	email = "dim7.42407@gmail.com"
+	name = "thelinuxpirate"

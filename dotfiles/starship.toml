@@ -1,0 +1,69 @@
+add_newline = true
+command_timeout = 1000
+format = "$username$hostname$directory$git_branch$git_status$python$rust$golang$nodejs$nix_shell$cmd_duration$line_break$character"
+right_format = "$time"
+
+[character]
+error_symbol = "[✗](#ff4b00)"
+success_symbol = "[❯](#ff9400)"
+vimcmd_symbol = "[❮](#9ece6a)"
+
+[cmd_duration]
+format = "[$duration]($style) "
+min_time = 2000
+style = "#f9a600"
+
+[directory]
+fish_style_pwd_dir_length = 1
+format = "[$path$read_only]($style) "
+read_only = " "
+style = "bold #ff9e64"
+truncate_to_repo = false
+truncation_length = 4
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+style = "#d8712c"
+symbol = " "
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "#e0af68"
+
+[golang]
+style = "#7dcfff"
+symbol = " "
+
+[hostname]
+format = "[@$hostname ]($style)"
+ssh_only = false
+style = "bold #bb9af7"
+
+[nix_shell]
+format = "[$symbol$name]($style) "
+style = "#7aa2f7"
+symbol = " "
+
+[nodejs]
+style = "#9ece6a"
+symbol = " "
+
+[python]
+style = "#9ece6a"
+symbol = " "
+
+[rust]
+style = "#ff9e64"
+symbol = " "
+
+[time]
+disabled = false
+format = "[$time]($style)"
+style = "#939594"
+time_format = "%I:%M %p"
+
+[username]
+format = "[$user]($style)"
+show_always = true
+style_root = "bold #f7768e"
+style_user = "bold #7aa2f7"

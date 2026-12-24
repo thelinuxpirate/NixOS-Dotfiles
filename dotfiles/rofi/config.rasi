@@ -1,0 +1,16 @@
+configuration {
+case-sensitive: false;
+cycle: true;
+display-drun: "Applications";
+display-run: "Run";
+display-window: "Windows";
+drun-display-format: "{name}";
+font: "Comic Mono 11";
+matching: "fuzzy";
+modes: "drun,run,window";
+show-icons: true;
+sort: true;
+sorting-method: "fzf";
+terminal: "alacritty";
+}
+@theme "custom"

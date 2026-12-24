@@ -1,0 +1,144 @@
+/**
+ * @name midnight
+ * @description A dark, rounded discord theme.
+ * @author refact0r
+ * @version 2.0.0
+ * @invite nz87hXyvcy
+ * @website https://github.com/refact0r/midnight-discord
+ * @source https://github.com/refact0r/midnight-discord/blob/master/themes/midnight.theme.css
+ * @authorId 508863359777505290
+ * @authorLink https://www.refact0r.dev
+*/
+
+/* import theme modules */
+@import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
+
+body {
+    /* font, change to '' for default discord font */
+    --font: 'figtree';
+
+    /* sizes */
+    --gap: 12px; /* spacing between panels */
+    --divider-thickness: 4px; /* thickness of unread messages divider and highlighted message borders */
+
+    /* animation/transition options */
+    --animations: on; /* turn off to disable all midnight animations/transitions */
+    --list-item-transition: 0.2s ease; /* transition for list items */
+    --dms-icon-svg-transition: 0.4s ease; /* transition for the dms icon */
+
+    /* top bar options */
+    --move-top-bar-buttons: off; /* turn on to move inbox button to the server list (recommend setting top bar height to 24px) */
+    --custom-app-top-bar-height: 32px; /* height of the titlebar/top bar (default is 36px)*/
+
+    /* window controls */
+    --custom-window-controls: on; /* turn off to use discord default window controls */
+    --window-control-size: 14px; /* size of custom window controls */
+
+    /* dms button icon options */
+    --dms-icon: on; /* set to default to use discord icon, on to use custom icon, off to disable completely */
+    --dms-icon-svg-url: url('https://upload.wikimedia.org/wikipedia/commons/c/c4/Font_Awesome_5_solid_moon.svg'); /* icon svg url. MUST BE A SVG. */
+    --dms-icon-svg-size: 90%; /* size of the svg (css mask-size) */
+    --dms-icon-color-before: var(--icon-secondary); /* normal icon color */
+    --dms-icon-color-after: var(--white); /* icon color when button is hovered/selected */
+
+    /* dms button background options */
+    --dms-background: off; /* off to disable, image to use a background image, color to use a custom color/gradient */
+    --dms-background-image-url: url(''); /* url of the background image */
+    --dms-background-image-size: cover; /* size of the background image (css background-size) */
+    --dms-background-color: linear-gradient(70deg, var(--blue-2), var(--purple-2), var(--red-2)); /* fixed color/gradient (css background) */
+
+    /* background image options */
+    --background-image: off; /* turn on to use a background image */
+    --background-image-url: url(''); /* url of the background image */
+
+    /* transparency/blur options */
+    /* NOTE: TO USE TRANSPARENCY/BLUR, YOU MUST HAVE TRANSPARENT BG COLORS. FOR EXAMPLE: --bg-4: hsla(220, 15%, 10%, 0.7); */
+    --transparency-tweaks: off; /* turn on to remove some elements for better transparency */
+    --remove-bg-layer: off; /* turn on to remove the base --bg-3 layer for use with window transparency (WILL OVERRIDE BACKGROUND IMAGE) */
+    --panel-blur: off; /* turn on to blur the background of panels */
+    --blur-amount: 12px; /* amount of blur */
+    --bg-floating: var(--bg-3); /* you can set this to a more opaque color if floating panels look too transparent */
+
+    /* other options */
+    --small-user-panel: off; /* turn on to make the user panel smaller like in old discord */
+}
+
+/* color options */
+:root {
+    --colors: on;
+
+    /* text colors */
+    --text-0: #141b1e;
+    --text-1: #dadada;
+    --text-2: #cfd3d6;
+    --text-3: #b5b9bc;
+    --text-4: #8a8f93;
+    --text-5: #5f656a;
+
+    /* background and dark colors */
+    --bg-1: #1b2326;
+    --bg-2: #182023;
+    --bg-3: #161d20;
+    --bg-4: #141b1e;
+    --hover: rgba(103, 176, 232, 0.10);
+    --active: rgba(103, 176, 232, 0.18);
+    --active-2: rgba(103, 176, 232, 0.28);
+    --message-hover: rgba(255, 255, 255, 0.03);
+
+    /* accent colors */
+    --accent-1: #67b0e8;
+    --accent-2: #67b0e8;
+    --accent-3: #5aa2da;
+    --accent-4: #4c94cb;
+    --accent-5: #3f86bd;
+    --accent-new: #e57474;
+
+    --mention: linear-gradient(to right, rgba(103,176,232,0.18) 40%, transparent);
+    --mention-hover: linear-gradient(to right, rgba(103,176,232,0.25) 40%, transparent);
+    --reply: linear-gradient(to right, rgba(181,185,188,0.18) 40%, transparent);
+    --reply-hover: linear-gradient(to right, rgba(181,185,188,0.25) 40%, transparent);
+
+    /* status indicator colors */
+    --online: #8ccf7e;
+    --dnd: #e57474;
+    --idle: #e5c76b;
+    --streaming: #c47fd5;
+    --offline: #8a8f93;
+
+    /* border colors */
+    --border-light: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(103,176,232,0.25);
+    --button-border: rgba(255,255,255,0.1);
+
+    /* base colors */
+    --red-1: #ef8a8a;
+    --red-2: #e57474;
+    --red-3: #d86262;
+    --red-4: #c95151;
+    --red-5: #b84242;
+
+    --green-1: #9bdd8f;
+    --green-2: #8ccf7e;
+    --green-3: #7fc26f;
+    --green-4: #72b660;
+    --green-5: #65aa52;
+
+    --blue-1: #7bbcf0;
+    --blue-2: #67b0e8;
+    --blue-3: #5aa2da;
+    --blue-4: #4c94cb;
+    --blue-5: #3f86bd;
+
+    --yellow-1: #edd17d;
+    --yellow-2: #e5c76b;
+    --yellow-3: #d9bb5c;
+    --yellow-4: #cdae4e;
+    --yellow-5: #c1a140;
+
+    --purple-1: #d191e0;
+    --purple-2: #c47fd5;
+    --purple-3: #b56ec8;
+    --purple-4: #a65ebb;
+    --purple-5: #974eae;
+}

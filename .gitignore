@@ -1,0 +1,37 @@
+# nix build outputs
+result
+result-*
+.direnv/
+.pre-commit-config.yaml
+
+# local development
+/packages/chadwm/
+
+# editors
+.vscode/
+.idea/
+*~
+*.swp
+*.swo
+.#*
+
+# archives
+*.zip
+*.tar.gz
+*.tar.xz
+
+# private files
+.env
+.env.local
+*.pem
+*.key
+*.p12
+secrets/
+
+# local backups
+*.bak
+*.backup
+*.old
+
+# personal assets
+/assets/profiles/me-sleeping.jpg

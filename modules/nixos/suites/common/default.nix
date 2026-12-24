@@ -1,31 +1,27 @@
-# Universal options that are enabled between ALL hosts;
 {
-  options,
   config,
   lib,
   pkgs,
-  namespace,
+  caribbean,
   ...
 }:
+
 with lib;
-with lib.${namespace}; let
+with caribbean;
+
+let
   cfg = config.suites.common;
 in {
-  options.suites.common = with types; {
-    enable = mkBoolOpt false "Enable the common suite";
+  options.suites.common = {
+    enable = mkBoolOpt false "Enable common system configuration";
   };
 
   config = mkIf cfg.enable {
-    networking.networkmanager = {
-      enable = true;
-      wifi = {
-        powersave = false;
-        scanRandMacAddress = false;
-      };
-    };
+    time.timeZone = "America/Los_Angeles";
 
     i18n = {
       defaultLocale = "en_US.UTF-8";
+
       extraLocaleSettings = {
         LC_ADDRESS = "en_US.UTF-8";
         LC_IDENTIFICATION = "en_US.UTF-8";
@@ -39,18 +35,41 @@ in {
       };
     };
 
-    time.timeZone = "America/Los_Angeles";
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
-    services.sshd.enable = true;
+    nix = {
+    settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+
+      auto-optimise-store = true;
+      download-buffer-size = 33554432;
+    };
+    
+    gc = {
+        automatic = true;
+        dates = "weekly";
+        options = "--delete-older-than 7d";
+      };
+    };  
+
+    nixpkgs.config.allowUnfree = true;
+
+    # TODO: remove?
+    programs = { 
+      git.enable = true;
+      neovim.enable = true;
+    };
 
     environment.systemPackages = with pkgs; [
-      pkgs.git
-      pkgs.curl
-      pkgs.pciutils
-      pkgs.usbutils
-      pkgs.wirelesstools
-      pkgs.tree
-      pkgs.ncdu
+      wget
+      curl
+      unzip
+      zip
+      tree
+      btop
+      ripgrep
+      fd
     ];
   };
 }

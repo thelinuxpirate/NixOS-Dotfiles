@@ -1,0 +1,22 @@
+scheme: "Everblush"
+author: "Everblush Community"
+
+# background & foreground
+base00: "141b1e" # background
+base01: "232a2d" # lighter background
+base02: "3b4244" # selection
+base03: "6b7374" # comments
+base04: "b3b9b8" # light gray
+base05: "dadada" # foreground
+base06: "e4e4e4" # light foreground
+base07: "efefef" # bright foreground
+
+# accent colors
+base08: "e57474" # red
+base09: "fcb163" # orange
+base0A: "e5c76b" # yellow
+base0B: "8ccf7e" # green
+base0C: "6cbfbf" # cyan
+base0D: "67b0e8" # blue
+base0E: "c47fd5" # magenta
+base0F: "ef7d7d" # secondary red

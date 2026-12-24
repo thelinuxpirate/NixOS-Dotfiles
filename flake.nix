@@ -1,136 +1,87 @@
 {
-
-  # Get rid of ThePirateBay & Rebrand to TheTreeHouse
-  description = "TRONG's NixOS builds: TheTreeHouse & ThePirateShip";
+  description = "TRONG's NixOS Configuration";
 
   inputs = {
-    # Base Inputs
-    nixos.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    home-manager = { # Home-Manager
-      url = "github:nix-community/home-manager/master";
+    # CachyOS kernel | TODO: eca (epic games kernel?)
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
+    # user flexibility
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    snowfall-lib = { # Snowfall Ecosystem
-      url = "github:snowfallorg/lib";
+    # theming
+    stylix = {
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # GRUB Bootloader Themes
-    grub-themes.url = "github:jeslie0/nixos-grub-themes";
-
-    # Stylix System Colors
-    stylix.url = "github:danth/stylix";
-
-    nixos-generators = { # ISO Generator
-      url = "github:nix-community/nixos-generators";
+    # display manager theme
+    silentSDDM = {
+      url = "github:uiriansan/SilentSDDM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Extra Inputs
-    # ChadWM (Xorg DWM)
-    chadwm.url = "github:thelinuxpirate/ChadWM";
-
-    # Sleepy Suckless Ecosystem (TODO: Change to my ChadWM config)
-    sleepy-dwm.url = "github:thelinuxpirate/sleepy-dwm";
-
-    # Emacs Overlay
-    emacs-overlay = {
-      url = "github:nix-community/emacs-overlay";
+    # ChadWM
+    chadwm = {
+      url = "github:thelinuxpirate/ChadWM/nixpkg";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # NixVim Configuration
-    hielo.url = "github:thelinuxpirate/HIELO";
+    # DOOM emacs
+    doom-emacs = {
+      url = "github:marienz/nix-doom-emacs-unstraightened";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    # NvChad Nix
-    nvchad = {
+    # NvChad
+    nix4nvchad = {
       url = "github:nix-community/nix4nvchad";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Web Browser
+    # zen-browser doesnt have a nixpkg
     zen-browser = {
-      url = "github:/0xc000022070/zen-browser-flake";
+      url = "github:0xc000022070/zen-browser-flake/beta";
+      inputs.home-manager.follows = "home-manager";
+    };
+
+    # spotify/spicetify
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Themes for Alacritty Terminal
-    alacritty-themes.url = "github:alexghr/alacritty-theme.nix";
-
-    # Wayland Wallpaper Tool
-    swww.url = "github:LGFae/swww";
-
-    # Ags Shell
-    ags.url = "github:Aylur/ags";
-
-    # Spicetify
-    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
-
-    # Nix-Minecraft (Server)
-    nix-minecraft.url = "github:Infinidoge/nix-minecraft";
-
-    # Nix-Minecraft (Launcher)
-    nix-minecraft-launcher.url = "github:12Boti/nix-minecraft";
-
-    # SSBM
-    ssbm.url = "github:djanatyn/ssbm-nix/update/nixpkgs-git";
-
-    nix-gaming = { # NixOS Gaming Options
-      url = "github:fufexan/nix-gaming";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # gaming-related
+    nix-gaming.url = "github:fufexan/nix-gaming";
+    nix-proton.url = "github:eth-p/nix-proton";
   };
 
-  outputs = inputs: let
-    lib = inputs.snowfall-lib.mkLib {
-      inherit inputs;
-      src = ./.;
-
-      snowfall = {
-        meta = {
-          name = "thepiratebay";
-          title = "ThePirateBay";
-        };
-
-        namespace = "thepiratebay";
+  outputs = inputs@{ self, nixpkgs, ... }:
+    let
+      caribbean = import ./lib {
+        inherit inputs;
       };
-    };
-  in
-    lib.mkFlake {
-      inherit inputs;
-      src = ./.;
+    in {
+      # custom library
+      lib = caribbean;
 
-      channels-config = {
-        allowUnfree = true;
-        permittedInsecurePackages = [
-          "openssl-1.1.1w"
-          "olm-3.2.16"
-        ];
+      # the NixOS systems
+      nixosConfigurations = with caribbean; {
+        # workstations | NOTE: workstation title = setting hostname
+        TheCaribbean = mkWorkstation "TheCaribbean";
+        # ThePirateShip = mkWorkstation "ThePirateShip";
+
+        # servers
+        # ThePirateBay = mkServer "ThePirateBay";
       };
 
-      homes.modules = with inputs; [
-        nvchad.homeManagerModule
-        ags.homeManagerModules.default
-        zen-browser.homeModules.beta
-        spicetify-nix.homeManagerModules.default
-      ];
-
-      overlays = with inputs; [ alacritty-themes.overlays.default ];
-
-      systems.modules.nixos = with inputs; [
-        home-manager.nixosModules.home-manager
-        nixos-generators.nixosModules.all-formats
-        stylix.nixosModules.stylix
-        chadwm.nixosModules.chadwm
-        sleepy-dwm.nixosModules.sleepy
-        nix-gaming.nixosModules.pipewireLowLatency
-        nix-gaming.nixosModules.platformOptimizations
-      ];
-
-      templates = import ./templates {};
+      # programming templates
+      templates = import ./templates {
+        inherit (nixpkgs) lib;
+      };
     };
 }

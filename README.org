@@ -1,0 +1,11 @@
+* Notes
+For ~nixos-export~ make sure to give your user permission to edit the dotfiles dir
+#+begin_src
+doas chown -R trong:users /etc/nixos/dotfiles
+#+end_src
+
+** give NixOS dir ownership to user for simplicity
+Im the only admin anyways
+#+begin_src
+sudo chown -R trong:users /etc/nixos
+#+end_src
