@@ -36,11 +36,9 @@ in {
     security.doas = {
       enable = true;
       extraRules = optional cfg.admin { 
-        {
           # allows only trong user for nopass (security preference)
           users = [ "trong" ];
           noPass = true;
-        }
       };
     };
 
