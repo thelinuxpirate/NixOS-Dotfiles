@@ -38,6 +38,7 @@ in {
   options.apps.media.discord = {
     enable     = mkBoolOpt false "Enable Discord clients";
     equibop    = mkBoolOpt true "Enable Equibop";
+    root       = mkBoolOpt false "Enable alternative Discord client: Root";
     official   = mkBoolOpt false "Enable official Discord client";
     horizontal = mkBoolOpt true "Use the horizontal server list theme";
   };
@@ -62,6 +63,30 @@ in {
         };
     };
   };
+
+    # root messaging client | make sure to download AppImage \
+    # TODO: fetch AppImage in Nix
+    xdg.desktopEntries.rootapp = mkIf cfg.root {
+      name = "Root";
+      genericName = "Alternative Discord Messaging Client";
+
+      exec = "${pkgs.writeShellScript "rootapp" ''
+        app="$HOME/System/Applications/Root/Root.AppImage"
+
+        if [ -f "$app" ]; then
+          exec ${pkgs.appimage-run}/bin/appimage-run "$app"
+        else
+          exec ${pkgs.xdg-utils}/bin/xdg-open https://web.rootapp.com
+        fi
+      ''}";
+
+      icon = "internet-chat";
+      terminal = false;
+      categories = [ 
+        "Network" 
+        "InstantMessaging" 
+      ];
+    };
 
     # official discord client (backup)
     home.packages = optional cfg.official pkgs.discord;

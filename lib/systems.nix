@@ -34,6 +34,9 @@ rec {
         # Stylix system theming
         inputs.stylix.nixosModules.stylix
 
+        # flatpak support
+        inputs.nix-flatpak.nixosModules.nix-flatpak
+
         {
           home-manager = {
             useGlobalPkgs = true;

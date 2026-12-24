@@ -58,6 +58,9 @@
     # gaming-related
     nix-gaming.url = "github:fufexan/nix-gaming";
     nix-proton.url = "github:eth-p/nix-proton";
+
+    # flatpaks
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
   };
 
   outputs = inputs@{ self, nixpkgs, ... }:

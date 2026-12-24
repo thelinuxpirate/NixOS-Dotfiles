@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   caribbean,
   osConfig,
   ...
@@ -16,11 +17,19 @@ let
 in {
   options.shells.zsh = {
     enable = mkBoolOpt false "Enable Zsh";
+    krabby = mkBoolOpt false "Display a random Pokemon on shell startup";
   };
 
   config = mkIf cfg.enable {
     programs.zsh = {
       enable = true;
+
+      # pokemon upon startup
+      initContent = mkIf cfg.krabby ''
+        if [[ -o interactive && -t 1 && -z "$IN_NIX_SHELL" ]]; then
+          krabby random
+        fi
+      '';
 
       dotDir = config.home.homeDirectory;
 
@@ -55,33 +64,35 @@ in {
         nixlock      = "nix flake lock /etc/nixos";
         nixupdate    = "nix flake update --flake /etc/nixos";
 
-	# nix maintenance
-	nixgens  = "doas nixos-rebuild list-generations";
-	nixgc    = "doas nix-collect-garbage";
-	nixclean = "doas nix-collect-garbage --delete-older-than 4d";
-	nixpurge = "doas nix-collect-garbage -d && doas /run/current-system/bin/switch-to-configuration boot";
-	nixopt   = "doas nix-store --optimise";
+        # nix maintenance
+        nixgens  = "doas nixos-rebuild list-generations";
+        nixgc    = "doas nix-collect-garbage";
+        nixclean = "doas nix-collect-garbage --delete-older-than 4d";
+        nixpurge = "doas nix-collect-garbage -d && doas /run/current-system/bin/switch-to-configuration boot";
+        nixopt   = "doas nix-store --optimise";
 
         # diagnostics
         nixsize = "nix path-info -Sh /run/current-system";
         nixdiff = "nix store diff-closures /run/booted-system /run/current-system";
 
-# ChadWM
-chadconf = "cd ~/.config/chadwm";
+        # ChadWM
+        chadconf = "cd ~/.config/chadwm";
+        chadbuild = ''
+          nix build "$HOME/.config/chadwm#chadwm" -o "$XDG_RUNTIME_DIR/chadwm-dev"
+        '';
+        chadreset = ''
+          rm -f "$XDG_RUNTIME_DIR/chadwm-dev"
+        '';
+        chadupdate = "nix flake update chadwm --flake /etc/nixos";        
 
-chadbuild = ''
-  nix build "$HOME/.config/chadwm#chadwm" -o "$XDG_RUNTIME_DIR/chadwm-dev"
-'';
-
-chadreset = ''
-  rm -f "$XDG_RUNTIME_DIR/chadwm-dev"
-'';
-
-chadupdate = "nix flake update chadwm --flake /etc/nixos";        gs = "git status";
+        # Git utils
+        gs = "git status";
         ga = "git add";
         gc = "git commit";
         gp = "git push";
       };
     };
+
+    home.packages = optional cfg.krabby pkgs.krabby;
   };
 }

@@ -77,14 +77,26 @@ in {
       };
     };
 
-    # Additional system fonts
+    # additional fonts
     fonts = {
       fontDir.enable = true;
 
       packages = with pkgs; [
+        # icons/nerd fonts
         font-awesome
+        nerd-fonts.fira-code
         nerd-fonts.jetbrains-mono
         nerd-fonts.noto
+        nerd-fonts.meslo-lg
+        nerd-fonts.symbols-only
+
+        # international char support
+        noto-fonts-cjk-sans
+        noto-fonts-cjk-serif
+
+        # misc
+        liberation_ttf
+        dejavu_fonts
         minecraftia
       ];
     };

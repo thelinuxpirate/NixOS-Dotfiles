@@ -28,6 +28,7 @@ in {
     security.polkit = enabled;
     services = {
       printing = enabled;
+      blueman  = enabled;
       gvfs     = enabled; # keep?
       udisks2  = enabled; # keep?
 
@@ -40,15 +41,24 @@ in {
     };
 
     # desktop app preferences
-    programs.dconf = enabled;
+    programs = {
+      dconf = enabled;
+      appimage = {
+        enable = true;
+        binfmt = true;
+      };
+    };
 
-    # System utilities
+    # system utilities
     environment.systemPackages = with pkgs; [
       # hardware info
       fastfetch
       pciutils
       usbutils
       dmidecode
+      smartmontools
+      hwinfo
+      ethtool
 
       # nix dev
       nixfmt
@@ -56,6 +66,7 @@ in {
       nixd
 
       # desktop utils
+      ddcutil
       file-roller
       brightnessctl
     ];

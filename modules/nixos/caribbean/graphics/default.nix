@@ -15,6 +15,7 @@ in {
   options.caribbean.graphics = {
     enable = mkBoolOpt false "Enable hardware acceleration";
     amd    = mkBoolOpt false "Enable AMD graphics support";
+    lact   = mkBoolOpt false "Enable LACT GPU management";
   };
 
   config = mkIf cfg.enable {
@@ -28,8 +29,12 @@ in {
     boot.initrd.kernelModules = 
       mkIf cfg.amd [ "amdgpu" ];
 
-    services.xserver.videoDrivers =
-      mkIf cfg.amd [ "amdgpu" ];
+    services = {
+      xserver.videoDrivers =
+        mkIf cfg.amd [ "amdgpu" ];
+
+      lact.enable = cfg.lact;
+    };
 
     # graphics debug/diagnostics
     environment.systemPackages = with pkgs; [

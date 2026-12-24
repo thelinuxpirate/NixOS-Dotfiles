@@ -37,6 +37,13 @@ with caribbean;
         cachyos = true;
         ge      = true;
       };
+
+      sober = true;
+
+      modding = {
+        hedge = true;
+        materiaforge = true;
+      };
     };
   };
 
@@ -59,6 +66,7 @@ with caribbean;
     graphics = {
       enable = true;
       amd = true;
+      lact = true;
     };
 
     theme = {

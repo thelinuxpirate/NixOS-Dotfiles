@@ -36,6 +36,18 @@ in {
       unrar
       ffmpegthumbnailer
       poppler-utils
+      meld
+      trash-cli
+      rsync
+
+      # term utils
+      duf
+      dua
+      glances
+      pv
+
+      # x11 utils
+      xdotool
 
       # nixos-export 
       (callPackage ../../../../packages/nixos-export {})
@@ -45,9 +57,9 @@ in {
       # removeable drives
       udiskie = {
         enable = true;
-	automount = true;
-	notify = true;
-	tray = "auto"; # disable?
+        automount = true;
+        notify = true;
+        tray = "auto"; # disable?
       };
     };
     

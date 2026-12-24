@@ -20,7 +20,11 @@ with caribbean;
 
   # shell
   shells = {
-    zsh = enabled;
+    zsh = {
+      enable = true;
+      krabby = true;
+    };
+
     starship = enabled;
   };
 
@@ -30,6 +34,7 @@ with caribbean;
       enable = true;
       createDirectories = true;
     };
+
     # use default apps definied in apps.utils
     mimeApps.enable = true;
   };
@@ -51,23 +56,14 @@ with caribbean;
 
     browsers.zen = enabled;
 
-    media = {
-      spotify = enabled;
-      discord = {
-        enable = true;
-	official = false;
-      };
-      obs = enabled;
-    };
-
     programming = {
       git = enabled;
 
       emacs = {
         enable = true;
-	daemon = true;
-	fontSize = 15;
-	modelineHeight = 27;
+        daemon = true;
+        fontSize = 15;
+        modelineHeight = 27;
       };
 
       nvchad = enabled;
@@ -75,6 +71,20 @@ with caribbean;
       direnv  = true;
       rstudio = true;
     };
+
+    media = {
+      spotify = enabled;
+      discord = {
+        enable = true;
+        equibop = true;
+        root = true;
+        official = false;
+      };
+
+      obs = enabled;
+    };
+
+    misc = enabled;
 
     gaming = {
       enable = true;
@@ -84,30 +94,30 @@ with caribbean;
 
       osu = {
         enable = true;
-	lazer = true;
+        lazer = true;
       };
 
       minecraft = {
         enable = true;
-	prism = true;
-	lunar = false;
+        prism = true;
+        lunar = false;
       };
 
       emulation = {
         enable = true;
+      
+        # Nintendo
+        dolphin = true;
+        cemu = true;
+        rmg = false;
+        desmume = false;
+        azahar = false;
+        snes9x = false;
+        vbam = false;
 
-	# Nintendo
-	dolphin = true;
-	cemu = true;
-	rmg = false;
-	desmume = false;
-	azahar = false;
-	snes9x = false;
-	vbam = false;
-
-	# Playstation
-	pcsx2 = false;
-	rpcs3 = false;
+        # Playstation
+        pcsx2 = false;
+        rpcs3 = false;
       };
     };
   };

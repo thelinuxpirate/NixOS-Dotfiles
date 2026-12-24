@@ -12,8 +12,13 @@ with caribbean;
 
 let
   cfg = config.suites.gaming;
+
   protonPkgs =
     inputs.nix-proton.packages.${pkgs.stdenv.hostPlatform.system};
+
+  flatpakEnabled = cfg.sober || cfg.modding.hedge;
+
+  materiaforge = pkgs.callPackage ../../../../packages/materiaforge {};
 in {
   imports = [ inputs.nix-gaming.nixosModules.platformOptimizations ];
 
@@ -30,6 +35,13 @@ in {
     proton = {
       cachyos = mkBoolOpt true "Enable CachyOS-Proton";
       ge      = mkBoolOpt true "Enable GE-Proton";
+    };
+
+    sober = mkBoolOpt false "Enable Sober (Roblox Launcher)";
+
+    modding = {
+      hedge        = mkBoolOpt false "Enable Hedge Mod Manager";
+      materiaforge = mkBoolOpt false "Enable MateriaForge (FF7 Mod Manager)";
     };
 
     controllers = {
@@ -56,8 +68,8 @@ in {
         enable = true;
         protontricks.enable = true;
 
-	platformOptimizations.enable =
-	  cfg.platformOptimizations;
+        platformOptimizations.enable =
+          cfg.platformOptimizations;
 
         extraCompatPackages =
           optional cfg.proton.cachyos
@@ -84,14 +96,31 @@ in {
     services = {
       udev.packages =
         optional (cfg.controllers.enable && cfg.controllers.gamecube)
-	  pkgs.dolphin-emu;
+        pkgs.dolphin-emu;
+
+      flatpak = mkIf flatpakEnabled {
+        enable = true;
+
+        packages = 
+          optional cfg.sober
+            "org.vinegarhq.Sober"
+          ++ optional cfg.modding.hedge
+            "io.github.hedge_dev.hedgemodmanager";
+      };
+    };
+
+    xdg.portal = mkIf flatpakEnabled {
+      enable = true;
+      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+      config.common.default = [ "gtk" ];
     };
 
     environment.systemPackages = with pkgs;
       optional cfg.mangohud pkgs.mangohud
+      ++ optional cfg.modding.materiaforge materiaforge
       ++ optionals cfg.controllers.enable [
         evtest
-	usbutils
+        usbutils
       ];
   };
 }
