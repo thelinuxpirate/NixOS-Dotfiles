@@ -11,9 +11,7 @@ with lib;
 with caribbean;
 
 let
-  cfg      = config.shells.zsh;
-  hostname = osConfig.networking.hostName;
-  flake    = "/etc/nixos#${hostname}";
+  cfg = config.shells.zsh;
 in {
   options.shells.zsh = {
     enable = mkBoolOpt false "Enable Zsh";
@@ -55,19 +53,25 @@ in {
         cat = "bat --paging=never";
 
         # NixOS
-        nixconf      = "cd /etc/nixos";
-        nixosrebuild = "nixos-rebuild switch --flake ${flake} --sudo";
-        nixosboot    = "nixos-rebuild boot --flake ${flake} --sudo";
-        nixostest    = "nixos-rebuild test --flake ${flake} --sudo";
+        nixosrebuild = "nh os switch";
+        nixosboot    = "nh os boot";
+        nixostest    = "nh os test";
+        nixosbuild   = "nh os build";
+        nixosupdate  = "nh os switch --update";
+        nixosdry     = "nh os build --dry";
 
+        # flakes
         nixcheck     = "nix flake check /etc/nixos --no-build"; # if error remove nobuild flag
         nixlock      = "nix flake lock /etc/nixos";
         nixupdate    = "nix flake update --flake /etc/nixos";
 
+        # package search
+        nixsearch = "nh search";
+
         # nix maintenance
         nixgens  = "doas nixos-rebuild list-generations";
         nixgc    = "doas nix-collect-garbage";
-        nixclean = "doas nix-collect-garbage --delete-older-than 4d";
+        nixclean = "nh clean all --keep 5 --keep-since 7d --no-direnv";
         nixpurge = "doas nix-collect-garbage -d && doas /run/current-system/bin/switch-to-configuration boot";
         nixopt   = "doas nix-store --optimise";
 
@@ -76,7 +80,6 @@ in {
         nixdiff = "nix store diff-closures /run/booted-system /run/current-system";
 
         # ChadWM
-        chadconf = "cd ~/.config/chadwm";
         chadbuild = ''
           nix build "$HOME/.config/chadwm#chadwm" -o "$XDG_RUNTIME_DIR/chadwm-dev"
         '';

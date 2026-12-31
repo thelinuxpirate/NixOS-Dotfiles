@@ -36,29 +36,46 @@ in {
     };
 
     nix = {
-    settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
+      settings = {
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
 
-      auto-optimise-store = true;
-      download-buffer-size = 33554432;
-    };
-    
-    gc = {
-        automatic = true;
-        dates = "weekly";
-        options = "--delete-older-than 7d";
+        auto-optimise-store = true;
+        download-buffer-size = 33554432;
       };
     };  
 
     nixpkgs.config.allowUnfree = true;
 
-    # TODO: remove?
     programs = { 
-      git.enable = true;
-      neovim.enable = true;
+      # for servers this is needed
+      git    = enabled;
+      neovim = enabled;
+
+      # nix cli tool
+      nh = {
+        enable = true;
+        flake = "/etc/nixos/";
+
+        # auto garbage collect
+        clean = {
+          enable = true;
+          dates  = "weekly";
+          extraArgs = "--keep-since 7d --keep 5 --no-direnv";
+        };
+      };
+
+      # backup browser
+      firefox = enabled;
+    };
+
+    xdg.portal = {
+      enable = true;
+
+      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+      config.common.default = [ "gtk" ];
     };
 
     environment.systemPackages = with pkgs; [

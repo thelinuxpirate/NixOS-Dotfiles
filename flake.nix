@@ -1,10 +1,21 @@
 {
   description = "TRONG's NixOS Configuration";
 
+  # binaries so you dont have to compile CachyOS kernel
+  nixConfig = {
+    extra-substituters = [
+      "https://cache.lantian.pub/lantian"
+    ];
+
+    extra-trusted-public-keys = [
+      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    # CachyOS kernel | TODO: eca (epic games kernel?)
+    # CachyOS kernel | NOTE: you can swap to eca kernel for Anti-Cheat games
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     # user flexibility
@@ -13,10 +24,22 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # GRUB bootloader theme
+    grub-themes = {
+      url = "github:jeslie0/nixos-grub-themes";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # theming
     stylix = {
       url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # cursor theme
+    mcmojave-cursors = {
+      url = "github:vinceliuice/McMojave-cursors";
+      flake = false;
     };
 
     # display manager theme
@@ -43,7 +66,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # zen-browser doesnt have a nixpkg
+    # my preferred web browser 
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake/beta";
       inputs.home-manager.follows = "home-manager";
@@ -58,6 +81,12 @@
     # gaming-related
     nix-gaming.url = "github:fufexan/nix-gaming";
     nix-proton.url = "github:eth-p/nix-proton";
+
+    # dlc manager 
+    creamlinux = {
+      url = "github:Novattz/creamlinux-installer";
+      flake = false;
+    };
 
     # flatpaks
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";

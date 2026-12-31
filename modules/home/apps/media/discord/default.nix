@@ -11,6 +11,24 @@ with lib;
 with caribbean;
 
 let
+  # fix screenshare audio capture
+  equibop = pkgs.symlinkJoin {
+    name = "equibop-wrapped";
+    paths = [ pkgs.equibop ];
+
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+
+    postBuild = ''
+      wrapProgram "$out/bin/equibop" \
+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
+          pkgs.pipewire
+          pkgs.libpulseaudio
+        ]}
+    '';
+  };
+
+  appimage = osConfig.programs.appimage.package;
+
   cfg   = config.apps.media.discord;
   theme = osConfig.caribbean.theme;
 
@@ -41,6 +59,7 @@ in {
     root       = mkBoolOpt false "Enable alternative Discord client: Root";
     official   = mkBoolOpt false "Enable official Discord client";
     horizontal = mkBoolOpt true "Use the horizontal server list theme";
+    hyperbeam  = mkBoolOpt false "Enable Hyperbeam Watch Party";
   };
 
   config = mkIf cfg.enable {
@@ -74,7 +93,7 @@ in {
         app="$HOME/System/Applications/Root/Root.AppImage"
 
         if [ -f "$app" ]; then
-          exec ${pkgs.appimage-run}/bin/appimage-run "$app"
+          exec ${appimage}/bin/appimage-run "$app"
         else
           exec ${pkgs.xdg-utils}/bin/xdg-open https://web.rootapp.com
         fi
@@ -85,6 +104,32 @@ in {
       categories = [ 
         "Network" 
         "InstantMessaging" 
+      ];
+    };
+
+    # Hyperbeam | Watch Party
+    xdg.desktopEntries.hyperbeam = mkIf cfg.hyperbeam {
+      name = "Hyperbeam";
+      genericName = "Watch Party";
+      comment = "Browse and watch together";
+
+      exec = "${pkgs.writeShellScript "hyperbeam" ''
+        app="$HOME/System/Applications/Hyperbeam/Hyperbeam.AppImage"
+
+        if [ -f "$app" ]; then
+          exec ${appimage}/bin/appimage-run "$app"
+        else
+          exec ${pkgs.xdg-utils}/bin/xdg-open https://watch.hyperbeam.com/
+        fi
+      ''}";
+
+      icon = "video-x-generic";
+      terminal = false;
+
+      categories = [
+        "Network"
+        "AudioVideo"
+        "Video"
       ];
     };
 

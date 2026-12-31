@@ -76,8 +76,13 @@ with caribbean;
       spotify = enabled;
       discord = {
         enable = true;
+
         equibop = true;
+
+        # alternative media apps
         root = true;
+        hyperbeam = true;
+
         official = false;
       };
 

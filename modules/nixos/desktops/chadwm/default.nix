@@ -16,7 +16,7 @@ in {
 
   options.desktops.chadwm = {
     enable = mkBoolOpt false "Enable ChadWM (X11)";
-    picom = mkBoolOpt true "Enable Picom compositor";
+    picom  = mkBoolOpt true "Enable Picom compositor";
   };
 
   config = mkIf cfg.enable {

@@ -1,3 +1,5 @@
+# NOTE: about:config 'browser.tabs.inTitlebar' set to 0; if theres a \
+# weird white border around your window
 {
   config,
   lib,
@@ -35,7 +37,9 @@ in {
 
         settings = {
           "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-	        "zen.view.experimental-no-window-controls" = true;
+          "zen.view.experimental-no-window-controls" = true;
+          # disables weird white border around window
+          "browser.tabs.inTitlebar" = 0;
         };
       };
     };

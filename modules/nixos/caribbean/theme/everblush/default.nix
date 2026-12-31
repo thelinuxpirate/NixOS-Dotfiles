@@ -22,7 +22,6 @@ in {
       polarity = "dark";
 
       image = ./../wallpapers/trong-setup/fantasy-city.jpg;
-
       base16Scheme = ./everblush.yaml;
     };
   };

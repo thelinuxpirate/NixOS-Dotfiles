@@ -43,9 +43,17 @@ in {
     # desktop app preferences
     programs = {
       dconf = enabled;
+
       appimage = {
         enable = true;
         binfmt = true;
+
+        # for some appimages
+        package = pkgs.appimage-run.override {
+          extraPkgs = pkgs: with pkgs; [
+            libxshmfence # hyperbeam
+          ];
+        };
       };
     };
 

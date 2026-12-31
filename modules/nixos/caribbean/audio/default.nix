@@ -26,7 +26,6 @@ in {
 
       pipewire = {
         enable = true;
-
         wireplumber = enabled;
 
         alsa = {

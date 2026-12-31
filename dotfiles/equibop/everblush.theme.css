@@ -15,7 +15,7 @@
 
 body {
     /* font, change to '' for default discord font */
-    --font: 'figtree';
+    --font: 'Comic Mono';
 
     /* sizes */
     --gap: 12px; /* spacing between panels */

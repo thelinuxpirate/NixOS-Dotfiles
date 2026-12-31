@@ -3,6 +3,7 @@
   lib,
   pkgs,
   caribbean,
+  osConfig,
   ...
 }:
 
@@ -10,7 +11,8 @@ with lib;
 with caribbean;
 
 let
-  cfg = config.apps.utils;
+  cfg    = config.apps.utils;
+  colors = config.lib.stylix.colors.withHashtag;
 in {
   options.apps.utils = {
     enable = mkBoolOpt false "Enable personal utilities";
@@ -61,6 +63,43 @@ in {
         notify = true;
         tray = "auto"; # disable?
       };
+
+      # screenshot utility
+      flameshot = {
+        enable = true;
+
+        settings.General = {
+          # startup
+          showStartupLaunchMessage = false;
+          showHelp = false;
+          disabledTrayIcon = false;
+
+          # screenshots
+          savePath = "${config.home.homeDirectory}/Pictures/Screenshits";
+          savePathFixed = true;
+          saveAsFileExtension = "png";
+
+          # Stylix integration
+          uiColor = colors.base0D;
+          contrastUiColor = colors.base00;
+          drawColor = colors.base08;
+
+          # annotation color palette
+          userColors = concatStringsSep ", " [
+            "picker"
+            colors.base08
+            colors.base09
+            colors.base0A
+            colors.base0B
+            colors.base0C
+            colors.base0D
+            colors.base0E
+            colors.base0F
+            colors.base07
+            colors.base00
+          ];
+        };
+      };
     };
     
     programs = {
@@ -100,7 +139,7 @@ in {
           autofit-larger = "90%x90%";
 
           screenshot-format = "png";
-          screenshot-directory = "~/Pictures/Screenshots";
+          screenshot-directory = "~/Pictures/Screenshits";
         };
       };
 
@@ -174,5 +213,10 @@ in {
       qt = enabled;
       zathura = enabled;
     };
+
+    # shared screenshot dir
+    systemd.user.tmpfiles.rules = [
+      "d %h/Pictures/screenshits 0755 - - -"
+    ];
   };
 }

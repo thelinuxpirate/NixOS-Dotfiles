@@ -13,10 +13,26 @@ with caribbean;
 let
   cfg = config.suites.gaming;
 
-  protonPkgs =
-    inputs.nix-proton.packages.${pkgs.stdenv.hostPlatform.system};
+  protonPkgs = inputs.nix-proton.packages.${pkgs.stdenv.hostPlatform.system};
 
-  flatpakEnabled = cfg.sober || cfg.modding.hedge;
+  flatpakEnabled = cfg.sober || cfg.pokemmo || cfg.modding.hedge;
+
+  creamlinux =
+    (import "${inputs.creamlinux}/bin.nix" {
+      inherit pkgs;
+    }).overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or []) ++ [
+        pkgs.makeWrapper
+      ];
+
+      postFixup = (old.postFixup or "") + ''
+        wrapProgram "$out/bin/creamlinux" \
+          --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
+            pkgs.vulkan-loader
+            pkgs.libglvnd
+          ]}
+      '';
+    });
 
   materiaforge = pkgs.callPackage ../../../../packages/materiaforge {};
 in {
@@ -37,7 +53,9 @@ in {
       ge      = mkBoolOpt true "Enable GE-Proton";
     };
 
-    sober = mkBoolOpt false "Enable Sober (Roblox Launcher)";
+    creamlinux = mkBoolOpt true "Enable CreamLinux Installer";
+    sober      = mkBoolOpt false "Enable Sober (Roblox Launcher)";
+    pokemmo    = mkBoolOpt false "Enable PokeMMO";
 
     modding = {
       hedge        = mkBoolOpt false "Enable Hedge Mod Manager";
@@ -102,21 +120,15 @@ in {
         enable = true;
 
         packages = 
-          optional cfg.sober
-            "org.vinegarhq.Sober"
-          ++ optional cfg.modding.hedge
-            "io.github.hedge_dev.hedgemodmanager";
+          optional cfg.sober "org.vinegarhq.Sober"
+          ++ optional cfg.pokemmo "com.pokemmo.PokeMMO"
+          ++ optional cfg.modding.hedge "io.github.hedge_dev.hedgemodmanager";
       };
-    };
-
-    xdg.portal = mkIf flatpakEnabled {
-      enable = true;
-      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-      config.common.default = [ "gtk" ];
     };
 
     environment.systemPackages = with pkgs;
       optional cfg.mangohud pkgs.mangohud
+      ++ optional cfg.creamlinux creamlinux
       ++ optional cfg.modding.materiaforge materiaforge
       ++ optionals cfg.controllers.enable [
         evtest

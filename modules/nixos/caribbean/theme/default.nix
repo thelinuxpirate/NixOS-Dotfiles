@@ -4,6 +4,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   caribbean,
   ...
 }:
@@ -22,19 +23,29 @@ in {
     stylix = {
       enable = true;
       autoEnable = false;
+      polarity = "dark";
 
       # wallpaper
       imageScalingMode = "fill";
 
       targets = {
+        grub = {
+          enable = false;
+          useWallpaper = true;
+        };
+
         feh = enabled;
       };
 
       # cursor
       cursor = {
-        package = pkgs.numix-cursor-theme;
-        name = "Numix-Cursor-Light";
-        size = 20;
+        name = "McMojave-cursors";
+        size = 24;
+
+        package = pkgs.runCommand "mcmojave-cursors" {} ''
+          mkdir -p "$out/share/icons"
+          cp -r "${inputs.mcmojave-cursors}/dist" "$out/share/icons/McMojave-cursors"
+        '';
       };
 
       # icons | TODO: rework?
